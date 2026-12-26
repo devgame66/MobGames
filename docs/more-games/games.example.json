@@ -1,0 +1,139 @@
+{
+  "schemaVersion": 1,
+  "version": 1,
+  "featuredId": "com.online.pvp.shooter",
+  "apps": [
+    {
+      "id": "com.online.pvp.shooter",
+      "iosAppId": "",
+      "name": "FPS War Ops: Online Shooter",
+      "tagline": "Real-time online 3D FPS battles with friends around the world",
+      "badge": "NEW",
+      "iconUrl": "https://more.mo-mb.com/icon/com.online.pvp.shooter.jpg?v=534b7ba92534",
+      "iconSha256": "534b7ba925348cca70a8e50ccea3abf9d33371301244a78f3b2db5655930b2f3",
+      "enabled": true,
+      "weight": 1
+    },
+    {
+      "id": "com.ta.strike.ops",
+      "iosAppId": "1547911490",
+      "name": "FPS Strike Ops: Modern Arena",
+      "tagline": "Realistic 3D team shooter with online PvP",
+      "badge": "",
+      "iconUrl": "https://more.mo-mb.com/icon/com.ta.strike.ops.jpg?v=0cd395ba8a0a",
+      "iconSha256": "0cd395ba8a0a97db73805cd7ac761d41a1b660f35e12238a275322e4f89331da",
+      "enabled": true,
+      "weight": 1
+    },
+    {
+      "id": "com.zombieshooting.survivalhunter.gun3d",
+      "iosAppId": "1480803816",
+      "name": "Zombie 3D Gun Trigger: PvP",
+      "tagline": "Fight the zombie horde to survive",
+      "badge": "",
+      "iconUrl": "https://more.mo-mb.com/icon/com.zombieshooting.survivalhunter.gun3d.jpg?v=18868ea3185d",
+      "iconSha256": "18868ea3185d3a5fa4146b71fdf9ca62115dea1ad68367f0f5559a752e3f6e09",
+      "enabled": true,
+      "weight": 1
+    },
+    {
+      "id": "com.fun.marvelat.strikeforce.heroes",
+      "iosAppId": "1551770851",
+      "name": "Pro Sniper: PvP Gunfight 3D",
+      "tagline": "PvP, zombies and battle royale in one shooter",
+      "badge": "",
+      "iconUrl": "https://more.mo-mb.com/icon/com.fun.marvelat.strikeforce.heroes.jpg?v=586c09a46cbc",
+      "iconSha256": "586c09a46cbced3e47a89b5079b7db865f8ab1aab3c35d203fa5c02896e77e08",
+      "enabled": true,
+      "weight": 1
+    },
+    {
+      "id": "com.gun.hero.survivorio",
+      "iosAppId": "1480803816",
+      "name": "Hero Survival - Shooter 3D",
+      "tagline": "Rogue-style shooter: dodge, blast, clear dungeons",
+      "badge": "",
+      "iconUrl": "https://more.mo-mb.com/icon/com.gun.hero.survivorio.jpg?v=24e7770a5945",
+      "iconSha256": "24e7770a594573e05de20297bc82f0934f9a316121a2fc6b830a6d2bb65f523e",
+      "enabled": true,
+      "weight": 1
+    },
+    {
+      "id": "com.freeshooting.specialforces.war3d",
+      "iosAppId": "1547913326",
+      "name": "Special Ops: PvP Sniper Shooter",
+      "tagline": "Special forces sniper missions, play offline",
+      "badge": "",
+      "iconUrl": "https://more.mo-mb.com/icon/com.freeshooting.specialforces.war3d.jpg?v=ddffea1b5a5e",
+      "iconSha256": "ddffea1b5a5e16b6b2f4f65e7ad1b06b772753883accf3fcfcd62891488786aa",
+      "enabled": true,
+      "weight": 1
+    },
+    {
+      "id": "com.devgame66.csshot",
+      "iosAppId": "1499786854",
+      "name": "Gun Strike: FPS Shooting Games",
+      "tagline": "Offline 5v5 gun battles on your phone",
+      "badge": "",
+      "iconUrl": "https://more.mo-mb.com/icon/com.devgame66.csshot.jpg?v=c911885f80c1",
+      "iconSha256": "c911885f80c1a6007046c42155efc58201cc00feb524ef23e676ad2f85efa554",
+      "enabled": true,
+      "weight": 1
+    },
+    {
+      "id": "com.racingmoto.trafficrider.bikerace",
+      "iosAppId": "1480803816",
+      "name": "Traffic Moto Rider: Bike Race",
+      "tagline": "Extreme 3D motorbike riding, play offline",
+      "badge": "",
+      "iconUrl": "https://more.mo-mb.com/icon/com.racingmoto.trafficrider.bikerace.jpg?v=bef961e39ec7",
+      "iconSha256": "bef961e39ec75c8ce413fbf60e41069ba14ad931c7dde2706ca2e58ffcdd6ed3",
+      "enabled": true,
+      "weight": 1
+    },
+    {
+      "id": "freegames.zombiesniper.deadtrigger",
+      "iosAppId": "1480803816",
+      "name": "Zombie Trigger 3D Gun Shooter",
+      "tagline": "Survive the zombie apocalypse as a sniper",
+      "badge": "",
+      "iconUrl": "https://more.mo-mb.com/icon/freegames.zombiesniper.deadtrigger.jpg?v=f03b9befbf8f",
+      "iconSha256": "f03b9befbf8fa3aa245b170ec9d33332d0252731fce89fa0a8e54fd8838e1f5f",
+      "enabled": true,
+      "weight": 1
+    },
+    {
+      "id": "com.shootinggames.sniper3d.assassin",
+      "iosAppId": "1551770851",
+      "name": "Sniper 3D Gun Shooter: Offline",
+      "tagline": "Pure sniper assassin missions",
+      "badge": "",
+      "iconUrl": "https://more.mo-mb.com/icon/com.shootinggames.sniper3d.assassin.jpg?v=a6d82082b94b",
+      "iconSha256": "a6d82082b94bf96b00b98f58475647e736c6789cebd141a8b4b05e6dbcaf4958",
+      "enabled": true,
+      "weight": 1
+    },
+    {
+      "id": "com.gunshooting.counterstrike.fps",
+      "iosAppId": "1547913442",
+      "name": "Frontline Shooter: PvP",
+      "tagline": "Commando FPS gunfights and sniper missions",
+      "badge": "",
+      "iconUrl": "https://more.mo-mb.com/icon/com.gunshooting.counterstrike.fps.jpg?v=f8ef5b725cac",
+      "iconSha256": "f8ef5b725cac7012732b552d334d9ad513bca67849459f7d2a2498bc81639432",
+      "enabled": true,
+      "weight": 1
+    },
+    {
+      "id": "com.battle.ganstar.fps",
+      "iosAppId": "1547911490",
+      "name": "Gun Fury: Shooting Games 3D",
+      "tagline": "Open-world FPS battles, play offline",
+      "badge": "",
+      "iconUrl": "https://more.mo-mb.com/icon/com.battle.ganstar.fps.jpg?v=17449cee50b1",
+      "iconSha256": "17449cee50b1db65c812554f7d30fbacb641eee4f5d2a6fe838983970302831a",
+      "enabled": true,
+      "weight": 1
+    }
+  ]
+}

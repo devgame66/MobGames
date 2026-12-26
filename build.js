@@ -1,8 +1,10 @@
-// Builds index.html, the "more games" page our apps open in a WebView.
+// One catalog for the static page, Unity feed and Unity offline snapshot.
 // Edit the lists below, then run:  node build.js
 // Image rules and how to add a game: README.md.
 const fs = require('fs');
 const path = require('path');
+const { createHash } = require('node:crypto');
+const version = 1; // Increment whenever the app catalog or a 128 px icon changes.
 
 // ---------------------------------------------------------------- data
 
@@ -55,10 +57,9 @@ const web = [
 
 // ---------------------------------------------------------------- checks
 
-for (const a of [featured, ...apps]) {
-  if (!fs.existsSync(path.join(__dirname, 'icon', `${a.pkg}.jpg`))) throw new Error(`missing icon/${a.pkg}.jpg (run tools/images.py ${a.pkg})`);
-}
-if (apps.some((a) => a.pkg === featured.pkg)) throw new Error('the featured game should not also be in the grid');
+const { catalog, images } = require('./tools/catalog')([featured, ...apps], version, __dirname, createHash);
+const json = JSON.stringify(catalog, null, 2) + '\n';
+const icon = (pkg) => catalog.apps.find(a => a.id === pkg).iconUrl.slice('https://more.mo-mb.com/'.length);
 
 // ---------------------------------------------------------------- page
 
@@ -70,7 +71,7 @@ const cover = (slug) => `https://img.gamepix.com/games/${slug}/cover/${slug}.png
 // cross-promotion inside an app as an ad, and ads must be clearly labelled):
 // on the GET / Get it free buttons, and on the corner of each web game card.
 const AD = '<em class="rb">AD</em>';
-const tile = (a, i) => `<a class="tile" href="${play(a.pkg)}" data-app="${i}" data-ios="${a.ios}"><img src="icon/${a.pkg}.jpg" alt="" width="72" height="72"${i > 5 ? ' loading="lazy"' : ''}><b>${esc(a.name)}</b><i>GET${AD}</i></a>`;
+const tile = (a, i) => `<a class="tile" href="${play(a.pkg)}" data-app="${i}" data-ios="${a.ios}"><img src="${icon(a.pkg)}" alt="" width="72" height="72"${i > 5 ? ' loading="lazy"' : ''}><b>${esc(a.name)}</b><i>GET${AD}</i></a>`;
 const card = ([slug, name], key) => `<a class="card" href="https://peersgames.com/game/${slug}/${utm(key)}" data-h5="${slug}"><span class="th"><img src="${cover(slug)}" alt="" width="240" height="180" loading="lazy"><i>&#9654;</i></span><b>${esc(name)}</b>${AD}</a>`;
 
 const html = `<!DOCTYPE html>
@@ -140,7 +141,7 @@ h2{font-size:16px;font-weight:800}
 
 <a class="hero" href="${play(featured.pkg)}" data-app="featured" data-ios="${featured.ios}">
   <span class="lbl">Featured${featured.badge ? `<i>${esc(featured.badge)}</i>` : ''}</span>
-  <span class="r"><img src="icon/${featured.pkg}.jpg" alt="" width="72" height="72"><span class="t"><b>${esc(featured.name)}</b><span>${esc(featured.line)}</span></span></span>
+  <span class="r"><img src="${icon(featured.pkg)}" alt="" width="72" height="72"><span class="t"><b>${esc(featured.name)}</b><span>${esc(featured.line)}</span></span></span>
   <span class="cta">Get it free${AD}</span>
 </a>
 
@@ -198,5 +199,21 @@ document.addEventListener('click', function (e) {
 </body>
 </html>
 `;
-fs.writeFileSync(path.join(__dirname, 'index.html'), html);
+const outputs = new Map([
+  ['games.json', json],
+  ['index.html', html],
+  ['unity/Assets/MobGames/Resources/MobGames/Offline.json', JSON.stringify({catalog, images}) + '\n'],
+]);
+const read = file => fs.existsSync(file) ? fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n') : '';
+const prior = read(path.join(__dirname, 'games.json'));
+if (prior && prior !== json && JSON.parse(prior).version >= version)
+  throw new Error('Catalog changed: increase version in build.js');
+for (const [name, content] of outputs) {
+  const file = path.join(__dirname, name);
+  if (read(file) === content) continue;
+  if (process.argv.includes('--check')) throw new Error('Stale output: ' + name);
+  fs.mkdirSync(path.dirname(file), {recursive:true});
+  fs.writeFileSync(file + '.tmp', content);
+  fs.renameSync(file + '.tmp', file);
+}
 console.log(`index.html ${Buffer.byteLength(html)} bytes, ${apps.length} apps + featured, ${web.reduce((n, g) => n + g.games.length, 0)} web games`);

@@ -1,10 +1,18 @@
 # MobGames 推广页（more.mo-mb.com）
 
-我们各款 Android / iOS 游戏里"更多游戏"按钮打开的页面。App 用 **WebView** 加载它，所以很多用户是在低端安卓机上看到的：页面要小、要快、不能卡。
+本项目维护 Android / iOS 的英文推广网页、公共 App 目录和 [Unity Android 横屏弹窗](unity/README.md)。Unity 客户端使用 UGUI，无需 WebView。
 
 - 线上地址：https://more.mo-mb.com/（GitHub Pages，域名写在 `CNAME`）
 - **合并到 `main` 就立即上线，所有 App 的"更多游戏"页同时变化。** 改动先在分支上做，用手机看过再合并。
 - `app-ads.txt` 是各广告平台要求的授权文件，和页面无关，不要删改。
+
+## 网页与 games.json 同步
+
+[方案、字段映射与发布验收](docs/more-games/README.md) · [横屏效果图](docs/more-games/panel-20.png) · [交互预览](docs/more-games/preview.html) · [12 款 App 目录样例](docs/more-games/games.example.json)
+
+在 [build.js](build.js) 维护 `featured` 和 `apps`，一次构建生成 [网页](index.html)、[在线目录](games.json) 和 [Unity 离线快照](unity/Assets/MobGames/Resources/MobGames/Offline.json)。网页仍为静态 HTML。H5 分组仅在网页出现。Unity 拉取 [正式目录](https://more.mo-mb.com/games.json)，离线时使用本地数据。
+
+文档目录中的样例和交互稿为设计快照。请参阅 [Unity 源码与接入说明](unity/README.md) 和 [Unity 实际渲染图](docs/more-games/unity-1600.png)。
 
 ## 页面结构
 
@@ -18,10 +26,12 @@
 
 ## 怎么修改
 
-**不要直接改 `index.html`**，它由 `build.js` 生成。改完数据后在仓库根目录运行：
+**不要手改三个生成文件。** App 内容、顺序或 128 图变化时，先递增 `build.js` 中的整数 `version`。仅改 H5 时无需递增。用 Node.js 20+ 在仓库根目录运行
 
 ```
 node build.js
+node build.js --check
+node --test tools/catalog.test.js
 ```
 
 `build.js` 开头有三份数据：
@@ -32,7 +42,7 @@ node build.js
 | `apps` | 网格里的 App，按页面顺序。字段同上，没有 `badge` |
 | `web` | H5 游戏：每行的标题、`more`（"See all" 指向 PeersGames 的哪个分类）和游戏列表 `[slug, 显示名]` |
 
-`build.js` 会检查：每款游戏的图标都在、主推游戏没有同时出现在网格里。缺了会报错并提示要运行的命令。
+生成器会检查版本、包名、字段、重复项、图标格式和体积。把代码、图标及三个产物一起提交。发布后核对线上目录版本和图标摘要。回退时用旧内容和更大的新版本号重新生成。更新游戏安装包前同步离线快照，新增包名还要复核 Android 包可见性。
 
 ### 常见操作
 

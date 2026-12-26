@@ -1,0 +1,5 @@
+{
+    "name": "MobGames",
+    "rootNamespace": "MobGames",
+    "references": ["UnityEngine.UI"]
+}
