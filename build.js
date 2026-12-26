@@ -10,7 +10,7 @@ const path = require('path');
 // no iPhone version (the card is then hidden on iPhone and iPad).
 // badge: a word beside the "Featured" label, or '' for none.
 const featured = {
-  name: 'Bullet Fury: PvP Online 3D',
+  name: 'FPS War Ops: Online Shooter',
   line: 'Real-time online 3D FPS battles with friends around the world',
   pkg: 'com.online.pvp.shooter',
   ios: '',
