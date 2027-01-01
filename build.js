@@ -4,7 +4,7 @@
 const fs = require('fs');
 const path = require('path');
 const { createHash } = require('node:crypto');
-const version = 1; // Increment whenever the app catalog or a 128 px icon changes.
+const version = 2; // Increment whenever the app catalog or a 128 px icon changes.
 
 // ---------------------------------------------------------------- data
 
@@ -12,9 +12,9 @@ const version = 1; // Increment whenever the app catalog or a 128 px icon change
 // no iPhone version (the card is then hidden on iPhone and iPad).
 // badge: a word beside the "Featured" label, or '' for none.
 const featured = {
-  name: 'FPS War Ops: Online Shooter',
-  line: 'Real-time online 3D FPS battles with friends around the world',
-  pkg: 'com.online.pvp.shooter',
+  name: 'Clay Tank Wars: PvP & Offline',
+  line: 'Blast clay hills in turn-based duels, online PvP and Tank Raid',
+  pkg: 'com.tanks.clay.wars',
   ios: '',
   badge: 'NEW',
 };
@@ -24,6 +24,7 @@ const featured = {
 // future layouts). pkg: Google Play package; the icon is icon/<pkg>.jpg.
 // ios: App Store id ('' hides the game on iPhone and iPad).
 const apps = [
+  { name: 'FPS War Ops: Online Shooter', line: 'Real-time online 3D FPS battles with friends around the world', pkg: 'com.online.pvp.shooter', ios: '' },
   { name: 'FPS Strike Ops: Modern Arena', line: 'Realistic 3D team shooter with online PvP', pkg: 'com.ta.strike.ops', ios: '1547911490' },
   { name: 'Zombie 3D Gun Trigger: PvP', line: 'Fight the zombie horde to survive', pkg: 'com.zombieshooting.survivalhunter.gun3d', ios: '1480803816' },
   { name: 'Pro Sniper: PvP Gunfight 3D', line: 'PvP, zombies and battle royale in one shooter', pkg: 'com.fun.marvelat.strikeforce.heroes', ios: '1551770851' },

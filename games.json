@@ -1,14 +1,25 @@
 {
   "schemaVersion": 1,
-  "version": 1,
-  "featuredId": "com.online.pvp.shooter",
+  "version": 2,
+  "featuredId": "com.tanks.clay.wars",
   "apps": [
+    {
+      "id": "com.tanks.clay.wars",
+      "iosAppId": "",
+      "name": "Clay Tank Wars: PvP & Offline",
+      "tagline": "Blast clay hills in turn-based duels, online PvP and Tank Raid",
+      "badge": "NEW",
+      "iconUrl": "https://more.mo-mb.com/icon/com.tanks.clay.wars.jpg?v=dd26bb93723d",
+      "iconSha256": "dd26bb93723dbc15c665ca893b03c8e12c0383819ee8cf3aff17151edac41922",
+      "enabled": true,
+      "weight": 1
+    },
     {
       "id": "com.online.pvp.shooter",
       "iosAppId": "",
       "name": "FPS War Ops: Online Shooter",
       "tagline": "Real-time online 3D FPS battles with friends around the world",
-      "badge": "NEW",
+      "badge": "",
       "iconUrl": "https://more.mo-mb.com/icon/com.online.pvp.shooter.jpg?v=534b7ba92534",
       "iconSha256": "534b7ba925348cca70a8e50ccea3abf9d33371301244a78f3b2db5655930b2f3",
       "enabled": true,
